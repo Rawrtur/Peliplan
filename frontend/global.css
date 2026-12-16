@@ -13,7 +13,8 @@
   --color-card: #599495;
   --color-muted: #266364;
   /* --color-muted-foreground: rgba(0, 0, 0, 0.6); */
-  --color-primary: #003637;
+  /* --color-primary: #003637; */
+  --color-primary: #0d525a;
   /* --color-accent: #ea7a53; */
 
   --color-border: rgba(0, 0, 0, 0.1);

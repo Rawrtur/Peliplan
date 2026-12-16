@@ -8,6 +8,7 @@ import {
   generateVerficationCode,
 } from "../utils/auth.util.js";
 import { sendVerificationEmail } from "../utils/sendEmail.util.js";
+import Template from "../models/template.model.js";
 
 export const signUp = async (req, res, next) => {
   const session = await mongoose.startSession();
@@ -148,11 +149,14 @@ export const verify = async (req, res, next) => {
 
     const token = createToken(user._id);
 
+    const templates = await Template.find({user: user._id});
+
     res.status(200).json({
       success: true,
       data: {
         token,
         user: publicUser(user),
+        templates: templates
       },
     });
   } catch (error) {
@@ -200,7 +204,6 @@ export const resendVerify = async (req, res, next) => {
 export const signIn = async (req, res, next) => {
   try {
     const { email, password } = req.body;
-
     const normalizedEmail = normalizeEmail(email);
 
     const user = await User.findOne({ email: normalizedEmail });
@@ -230,12 +233,16 @@ export const signIn = async (req, res, next) => {
 
     const token = createToken(user._id);
 
+    const templates = await Template.find({user: user._id});
+
+
     res.status(200).json({
       success: true,
       message: "User Signed In successfully",
       data: {
         token,
         user: publicUser(user),
+        templates: templates
       },
     });
   } catch (error) {

@@ -64,13 +64,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         try {
             setError(null);
             setIsLoading(true);
-
-            const response = await fetch(`${process.env.PELIPLAN_API_KEY}/auth/sign-in`, {
+            const response = await fetch(`${process.env.EXPO_PUBLIC_PELIPLAN_API_KEY}/auth/sign-in`, {
                 method: "POST",
-                headers: { 'Contet-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
             })
-
             if (response.status === 429) {
                 setError("Your reached the rate limit")
                 return { success: false, message: "Your reached the rate limit." }
@@ -82,6 +80,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 setError(data.message || data.error || "Sign In Failed unexpected");
                 return { success: false, message: data.message || data.error || "Sign In Failed unexpected" };
             };
+
+            await SafeAsyncStorage.setItem("user", data.data.user);
+            await SafeAsyncStorage.setItem("authToken", data.data.token);
+            await SafeAsyncStorage.setItem("templates", data.data.templates);
+
+            setUser(data.data.user);
+            setToken(data.data.token)
 
             return data
 
@@ -108,9 +113,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             setError(null);
             setIsLoading(false);
 
-            const response = await fetch(`${process.env.PELIPLAN_API_KEY}/auth/sign-up`, {
+            const response = await fetch(`${process.env.EXPO_PUBLIC_PELIPLAN_API_KEY}/auth/sign-up`, {
                 method: "POST",
-                headers: { 'Contet-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password, name })
             });
 
@@ -143,7 +148,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             setError(null);
             setIsLoading(true);
 
-            const response = await fetch(`${process.env.PELIPLAN_API_KEY}/auth/verify`, {
+            const response = await fetch(`${process.env.EXPO_PUBLIC_PELIPLAN_API_KEY}/auth/verify`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, code }),
@@ -188,7 +193,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             setError(null);
             setIsLoading(true);
 
-            const response = await fetch(`${process.env.PELIPLAN_API_KEY}/auth/resend-verify`, {
+            const response = await fetch(`${process.env.EXPO_PUBLIC_PELIPLAN_API_KEY}/auth/resend-verify`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email }),
@@ -226,7 +231,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setIsLoggedIn(false);
         setUser(null);
         setToken(null);
-        // throw new Error("Not fully implemented");
+        // Speicher leeren
+        await SafeAsyncStorage.removeItem("authToken");
+        await SafeAsyncStorage.removeItem("user");
+        await SafeAsyncStorage.removeItem("templates");
     }
 
     return (

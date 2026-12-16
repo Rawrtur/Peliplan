@@ -15,10 +15,13 @@ import {
   View,
 } from "react-native";
 import { useApp } from "../../context/AppContext";
+import { useAuth } from "@/context/AuthContext";
 
 
 export default function PickTasks() {
   const { todos, setTodos } = useApp();
+
+  const {logout} = useAuth();
 
   const [isAddingTask, setIsAddingTask] = useState(false);
   const [newTask, setNewTask] = useState("");
@@ -149,6 +152,11 @@ export default function PickTasks() {
               router.push("/setTimes");
             }}
           />
+          <TouchableOpacity
+          onPress={logout}
+          >
+            <ThemedText>Log Out</ThemedText>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

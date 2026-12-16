@@ -5,4 +5,5 @@ export const Colors = {
     backgroundElement: '#8cc8c9',
     backgroundSelected: '#599495',
     textSecondary: '#ffffff',
+    primary: '#0d525a'
 } as const;

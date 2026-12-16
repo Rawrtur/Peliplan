@@ -34,7 +34,7 @@ export const createTemplate = async (req, res, next) => {
 
     session.startTransaction();
 
-    await Template.create(
+    const template = await Template.create(
       [
         {
           title,
@@ -50,6 +50,7 @@ export const createTemplate = async (req, res, next) => {
     res.status(201).json({
       success: true,
       message: "Template created successfully",
+      template: template[0]
     });
   } catch (error) {
     if (session.inTransaction()) {
