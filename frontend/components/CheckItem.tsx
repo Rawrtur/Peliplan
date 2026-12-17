@@ -59,7 +59,7 @@ export function TaskItem({
 return (
     <Animated.View
       {...panResponder.panHandlers}
-      className="w-full rounded-full bg-white p-4 items-center flex-row justify-start gap-5"
+      className="w-full my-1 rounded-full bg-white p-4 items-center flex-row justify-start gap-5"
       style={{ transform: [{ translateX }] }}
     >
       <Check
@@ -72,3 +72,5 @@ return (
     </Animated.View>
   );
 }
+
+export default TaskItem

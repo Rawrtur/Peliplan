@@ -16,6 +16,7 @@ const Button = ({ text, onPress, disabled, secondary = false }: { text: string, 
         >
             <ThemedText
                 type="bold"
+                numberOfLines={1}
                 themeColor={secondary ? "text" : "textSecondary"}
             >{text}</ThemedText>
         </TouchableOpacity>

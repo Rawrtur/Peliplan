@@ -44,6 +44,9 @@ export default function App() {
       >
         <ThemedText>Logout</ThemedText>
       </TouchableOpacity>
+      <TouchableOpacity onPress={()=>router.navigate("/(flow)/PickTasks")}>
+        <ThemedText>Pickme</ThemedText>
+      </TouchableOpacity>
     </View>
   )
 }
