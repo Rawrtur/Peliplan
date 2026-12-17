@@ -17,7 +17,7 @@ const templateSchema = mongoose.Schema(
     },
     todos: [
       {
-        name: {
+        title: {
           type: String,
           required: [true, "Todo Name is required"],
         },
