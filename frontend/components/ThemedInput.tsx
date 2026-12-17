@@ -4,13 +4,16 @@ import React from 'react';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { Colors } from '@/constants/theme';
 
+type IconName = React.ComponentProps<typeof Ionicons>['name'];
+
 interface ThemedInputProps {
-    icon: string;
+    icon: IconName;
     placeholder: string;
     value: string;
     setValue: (value: string) => void;
     visibility?: boolean;
 }
+
 
 const ThemedInput = ({
     icon,

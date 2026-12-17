@@ -98,7 +98,7 @@ const SignIn = () => {
                 className='border border-white rounded-full border-2 w-full items-center justify-center flex-row py-3'
                 onPress={() => router.navigate("/(auth)/Sign-up")}
               >
-                <ThemedText type="default" themeColor='textSecondary'>Don't have an account yet?</ThemedText>
+                <ThemedText type="default" themeColor='textSecondary'>{"Don't have an account yet?"}</ThemedText>
                 <ThemedText type="default" themeColor='textSecondary'> Sign Up →</ThemedText>
               </TouchableOpacity>
             </View>

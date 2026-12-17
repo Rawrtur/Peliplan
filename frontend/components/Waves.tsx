@@ -2,7 +2,7 @@ import { View } from 'react-native'
 import React, { ReactNode } from 'react'
 import ScrollingBackground from './ScrollingBackground'
 
-const waveSimulation = [
+const waveSimulation:{wave:any, direction:"left"|"right", duration:number, offset:number}[] = [
     {
         wave: require("../assets/images/wave2.png"),
         direction: "left",

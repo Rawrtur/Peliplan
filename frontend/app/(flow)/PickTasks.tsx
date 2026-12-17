@@ -1,8 +1,6 @@
-import { useState } from "react";
 import Add from "@/components/Add";
 import Button from "@/components/Button";
 import ThemedText from "@/components/ThemedText";
-import { Colors } from "@/constants/theme";
 import { TaskItem } from "@/components/CheckItem";
 import { router } from "expo-router";
 import {
@@ -10,25 +8,15 @@ import {
   Image,
   KeyboardAvoidingView,
   Platform,
-  ScrollView,
-  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
 import { useApp } from "../../context/AppContext";
-import { useAuth } from "@/context/AuthContext";
 import Waves from "@/components/Waves";
 
 
 export default function PickTasks() {
   const { todos, setTodos } = useApp();
-
-  const { logout } = useAuth();
-
-  const [isAddingTask, setIsAddingTask] = useState(false);
-  const [newTask, setNewTask] = useState("");
-
-  
 
   const toggleTask = (id: number) => {
     setTodos(
