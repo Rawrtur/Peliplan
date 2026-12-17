@@ -47,6 +47,9 @@ export default function App() {
       <TouchableOpacity onPress={()=>router.navigate("/(flow)/PickTasks")}>
         <ThemedText>Pickme</ThemedText>
       </TouchableOpacity>
+      <TouchableOpacity onPress={()=>router.navigate("/(flow)/loadingScreen")}>
+        <ThemedText>Load</ThemedText>
+      </TouchableOpacity>
     </View>
   )
 }

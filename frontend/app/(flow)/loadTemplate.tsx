@@ -3,8 +3,7 @@ import React from 'react'
 
 const loadTemplate = () => {
   return (
-    <View>
-      <Text>loadTemplate</Text>
+    <View className="items-center justify-center bg-background w-full h-full">
     </View>
   )
 }
