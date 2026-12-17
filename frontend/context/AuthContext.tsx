@@ -84,6 +84,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             await SafeAsyncStorage.setItem("user", data.data.user);
             await SafeAsyncStorage.setItem("authToken", data.data.token);
             await SafeAsyncStorage.setItem("templates", data.data.templates);
+            await SafeAsyncStorage.setItem("lastDay", new Date)
 
             setUser(data.data.user);
             setToken(data.data.token)
@@ -235,6 +236,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         await SafeAsyncStorage.removeItem("authToken");
         await SafeAsyncStorage.removeItem("user");
         await SafeAsyncStorage.removeItem("templates");
+        await SafeAsyncStorage.removeItem("lastDay");
     }
 
     return (

@@ -30,7 +30,7 @@ export default function RootLayout() {
     <AuthProvider>
       <AppProvider>
         <OnboardingProvider>
-          <Stack screenOptions={{ headerShown: false }} />
+          <Stack screenOptions={{ headerShown: false, gestureEnabled: false}} />
         </OnboardingProvider>
       </AppProvider>
     </AuthProvider>

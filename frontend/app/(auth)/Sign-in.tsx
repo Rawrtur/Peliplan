@@ -44,7 +44,6 @@ const SignIn = () => {
   return (
     <View className='h-full'>
       <View className='w-full h-[40%] bg-background items-center'>
-        <View className='h-20' />
         <View className='flex-row absolute top-20'>
           <ThemedText
             type='title'
@@ -53,29 +52,31 @@ const SignIn = () => {
           <Image source={require("../../assets/images/splash.png")} className='w-20 h-20' />
         </View>
         <Link href={"/(flow)/PickTasks"}>
-          <Waves>
-            <View className='h-30' />
-            <LottieView
-              source={require('../../assets/animations/swim.json')}
-              autoPlay
-              loop
-              style={{
-                width: 300,
-                height: 300,
-              }}
-            />
-          </Waves>
+          <View className='w-full'>
+            <Waves>
+              <View className='h-30' />
+              <LottieView
+                source={require('../../assets/animations/swim.json')}
+                autoPlay
+                loop
+                style={{
+                  width: 300,
+                  height: 300,
+                }}
+              />
+            </Waves>
+          </View>
         </Link>
       </View>
-      <View className='w-full h-[60%] relative'>
+      <View className='w-full h-full relative bg-primary'>
         <LinearGradient
           colors={[Colors.primary, Colors.background]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
           style={{ flex: 1, width: "100%" }}
         >
-          <View className='items-center w-full relative'>
-            <View className='absolute bottom-20 left-0 right-0 h-[140px]'>
+          <View className='items-center w-full h-[60%] relative'>
+            <View className='absolute bottom-0 left-0 right-0'>
               <Waves />
             </View>
             <ThemedText type='subtitle' themeColor='textSecondary'>Welcome back!</ThemedText>
@@ -91,14 +92,14 @@ const SignIn = () => {
             <View className='w-[80%] items-center'>
               <Button text='Sign In →' onPress={handleSignIn} disabled={isLoading} />
             </View>
-            <DividerWithText text='Or'/>
+            <DividerWithText text='Or' />
             <View className='w-[80%] items-center'>
               <TouchableOpacity
                 className='border border-white rounded-full border-2 w-full items-center justify-center flex-row py-3'
-                onPress={()=>router.navigate("/(auth)/Sign-up")}
+                onPress={() => router.navigate("/(auth)/Sign-up")}
               >
-                <ThemedText type="default" themeColor='primary'>Don't have an account yet?</ThemedText>
-                {/* <ThemedText type="bold" themeColor='primary'>Sign Up →</ThemedText> */}
+                <ThemedText type="default" themeColor='textSecondary'>Don't have an account yet?</ThemedText>
+                <ThemedText type="default" themeColor='textSecondary'> Sign Up →</ThemedText>
               </TouchableOpacity>
             </View>
           </View>
