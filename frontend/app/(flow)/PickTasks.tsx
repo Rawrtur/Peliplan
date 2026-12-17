@@ -61,7 +61,7 @@ export default function PickTasks() {
           <Image source={require("../../assets/images/splash.png")} />
         </View>
         <View className="h-10" />
-        <View className="h-[300px]">
+        <View className="h-[300px] w-[90%]" >
 
           <FlatList
             data={todos}
@@ -72,7 +72,7 @@ export default function PickTasks() {
                 onRemove={removeTask}
               />
             )}
-            keyExtractor={(_, index) => index}
+            keyExtractor={(item) => item.id.toString()}
           />
         </View>
         <View className="w-[90%] items-center justify-center">

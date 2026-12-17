@@ -3,11 +3,26 @@ import {
   Animated,
   Dimensions,
   PanResponder,
+  View
 } from "react-native";
 import Check from "./Check";
 import ThemedText from "./ThemedText";
 
+const formatTimeRange = (start: Date, end: Date): string => {
+  const formatTime = (date: Date) => {
+    const hours = date.getHours();
+    const minutes = String((date.getMinutes()+1)%60).padStart(2, '0');
 
+    const period = hours >= 12 ? 'pm' : 'am';
+    const formattedHours = String(hours % 12 || 12);
+
+    if (minutes === "00") return `${formattedHours} ${period}`
+
+    return `${formattedHours}:${minutes} ${period}`;
+  };
+
+  return `${formatTime(start)} to ${formatTime(end)}`;
+};
 
 export function TaskItem({
   task,
@@ -56,7 +71,7 @@ export function TaskItem({
       }),
     [onRemove, task.id, translateX],
   );
-return (
+  return (
     <Animated.View
       {...panResponder.panHandlers}
       className="w-full my-1 rounded-full bg-white p-4 items-center flex-row justify-start gap-5"
@@ -66,9 +81,17 @@ return (
         checked={task.checked}
         setChecked={() => onToggle(task.id)}
       />
-      <ThemedText themeColor={task.checked ? "text" : "textMuted"}>
-        {task.title}
-      </ThemedText>
+      <View>
+        <ThemedText themeColor={task.checked ? "text" : "textMuted"}>
+          {task.title}
+        </ThemedText>
+        {task.duration && (
+          <ThemedText themeColor="textMuted">{task.duration / (60 * 1000)} Min</ThemedText>
+        )}
+        {task.endTime && task.startTime && (
+          <ThemedText themeColor="textMuted">{formatTimeRange(task.startTime, task.endTime)}</ThemedText>
+        )}
+      </View>
     </Animated.View>
   );
 }
