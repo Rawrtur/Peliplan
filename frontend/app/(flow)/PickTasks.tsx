@@ -64,14 +64,16 @@ export default function PickTasks() {
           />
         </View>
         <View className="w-[90%] items-center justify-center">
-          <TouchableOpacity 
-          onPress={()=>router.navigate("/(flow)/addTask")}
-            className="w-full my-1 rounded-full bg-white p-4 items-center flex-row justify-start gap-5"
+          <TouchableOpacity
+            onPress={() => router.navigate("/(flow)/addTask")}
+            className="w-full my-1 mb-4 rounded-full bg-white p-4 items-center flex-row justify-start gap-5"
           >
-            <Add/>
+            <Add />
             <ThemedText themeColor="textMuted">Add Task</ThemedText>
           </TouchableOpacity>
-          <Button text="Load template" onPress={() => router.navigate("/(flow)/loadTemplate")} />
+          <Button text="Load template" secondary onPress={() => router.navigate("/(flow)/loadTemplate")} />
+            <View className="h-5"/>
+          <Button text="Continue" onPress={() => router.navigate("/(flow)/setTimes")} />
         </View>
       </View>
     </KeyboardAvoidingView >

@@ -8,6 +8,7 @@ import templateRouter from "./routes/template.routes.js";
 import connectToDatabase from "./database/mongodb.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
 import cookieParser from "cookie-parser";
+import aiRouter from "./routes/ai.routes.js";
 
 const apiUrl = "/peliplan/v1";
 
@@ -20,6 +21,7 @@ app.use(cookieParser())
 app.use(`${apiUrl}/auth`, authRouter);
 app.use(`${apiUrl}/users`, userRouter);
 app.use(`${apiUrl}/templates`, templateRouter);
+app.use(`${apiUrl}/ai`, aiRouter);
 
 app.use(errorMiddleware)
 

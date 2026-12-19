@@ -112,8 +112,14 @@ const AddTask = () => {
 
   return (
     <View className='w-full h-full bg-background'>
-
-      <View className='absolute z-1 items-center justify-center w-full gap-5 top-[20%]'>
+      <View className='absolute z-1 items-center justify-center w-full gap-5 top-[10%]'>
+        <View className='w-full h-[25%]'>
+          <TouchableOpacity
+            onPress={() => router.back()}
+          >
+            <Ionicons name="arrow-back" size={30} color="black" className="ml-5" />
+          </TouchableOpacity>
+        </View>
         <View className='bg-white rounded-full px-2 flex-row items-center w-[80%]'>
           <TextInput
             autoFocus

@@ -1,29 +1,44 @@
 import client from "../config/openai.js";
 
+/**
+ * 
+ * @param {{title:string, startTime:string, endTime:string, duration:number}} todo 
+ * @returns string format for readable ai prompt
+ */
 const convertTodo = (todo) => {
-    return `${todo.title} ${todo.duration && `${todo.duration}`}`
+    if (todo.duration) return `${todo.title} ${todo.duration/60000}min`
+    if (todo.startTime && todo.endTime) return `${todo.title} from ${todo.startTime} to ${todo.endTime}`
+    return `${todo.title}`
 }
 
 export const generatePlan = async (req, res, next) => {
   try {
     const { todos, startTime, endTime } = req.body;
 
-    const mappedTodos = todos.map((todo)=>`${todo.title},`)
+    const mappedTodos = todos.map((todo)=>`${convertTodo(todo)}\n`)
 
-    const response = await client.response.create({
-      model: "gpt-4.1-mini",
-      input: `
-      You are a professional productivity day planner.
-      Create an dialy plan with the following todos.
-
-            
-      Provide your answer in JSON format only.
+    const prompt = `
+You are a professional productivity day planner.
+Create an dialy plan with the following todos:
+${mappedTodos}
+Please follow these rules:
+- Stick to the times given
+- Take breaks now and then (to rest or eat)
+- the first task starts at ${startTime}
+- the day must be finished before ${endTime}
+Provide your answer in JSON format only.
     [
         {
-            "":"",
-            "answer":""
+            start: Date,
+            end: Date,
+            task: string
         }
-    ]`,
+    ]`
+
+
+    const response = await client.responses.create({
+      model: "gpt-4.1-mini",
+      input: prompt,
     });
 
     if (!response || response.error) {

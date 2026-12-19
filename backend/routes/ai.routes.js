@@ -1,7 +1,9 @@
 import express from "express";
-import authorize from "../middlewares/auth.middleware.js"
+import { authorize } from "../middlewares/auth.middleware.js";
 import { generatePlan } from "../controllers/ai.controller.js";
 
-const aiRoute = express.Router();
+const aiRouter = express.Router();
 
-aiRoute.post("/generate-plan", authorize, generatePlan)
+aiRouter.post("/generate-plan", authorize, generatePlan)
+
+export default aiRouter;

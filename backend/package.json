@@ -21,7 +21,8 @@
     "mongoose": "^9.11.4",
     "morgan": "~1.9.1",
     "nodemailer": "^10.3.1",
-    "open": "^11.0.4"
+    "open": "^11.0.4",
+    "openai": "^7.79.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

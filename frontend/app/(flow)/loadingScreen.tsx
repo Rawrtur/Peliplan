@@ -4,8 +4,17 @@ import LottieView from 'lottie-react-native'
 import Lighthouse from '@/components/Lighthouse'
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '@/constants/theme'
+import { useApp } from '@/context/AppContext';
 
-const loadingScreen = () => {
+const LoadingScreen = () => {
+
+    const { todos, endTime, startTime } = useApp();
+    const message = {
+        todos: todos.filter(t => t.checked),
+        startTime, endTime
+    }
+    console.log(message)
+
     return (
         <View className='w-full h-full bg-background'>
             <View className='w-full h-[44%]'>
@@ -42,4 +51,4 @@ const loadingScreen = () => {
     )
 }
 
-export default loadingScreen
+export default LoadingScreen
